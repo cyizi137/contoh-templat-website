@@ -475,26 +475,220 @@
     .foot-grid { grid-template-columns: 1fr 1fr; }
     .pengalaman, .lokasi { margin: 0 8px; border-radius: 26px; }
   }
+  /* Bar telepon + reservasi khusus HP (disembunyikan di desktop) */
+  .bar-hp { display: none; }
+
+  /* ============ HP (diuji di 360 / 390 / 430px) ============ */
   @media (max-width: 560px) {
+    html, body { overflow-x: clip; }
+    body {
+      /* ruang untuk bar bawah, termasuk tab bar HP */
+      padding-bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
     .wrap { width: calc(100% - 32px); }
+    section, .reservasi { scroll-margin-top: 14px; }
+
+    /* Navigasi: sasaran sentuh besar */
+    .nav { padding: 14px 0 4px; gap: 14px; }
     .logo .kota { display: none; }
-    .hero { padding-top: 28px; }
-    .hero-foto .stiker { width: 98px; height: 98px; font-size: 12.5px; right: 14px; top: -20px; }
-    .hero-foto figcaption { top: auto; bottom: 48px; left: 14px; }
-    .reservasi { margin: -34px 8px 0; }
-    .reservasi form { grid-template-columns: 1fr; }
-    .pembuka, .kamar, .faq { padding: 72px 0; }
-    .pengalaman, .lokasi { padding: 70px 0; }
-    .kolase .utama { height: 400px; width: 86%; }
-    .kolase .kecil { height: 210px; width: 42%; }
-    .kolase .stiker { width: 98px; height: 98px; font-size: 12px; top: 12px; }
-    .janji b { min-width: 102px; }
-    .tipe li { flex-wrap: wrap; }
-    .tipe button { margin-left: 56px; }
-    .lokasi .foto .stiker { left: 12px; }
-    .info b { min-width: 92px; }
-    .sheet { padding: 26px 22px; }
-    .sheet .aksi { flex-direction: column; }
+    .logo .oval { padding: 8px 18px 7px; }
+    .logo .oval b { font-size: 20px; }
+    .burger { width: 48px; height: 48px; font-size: 21px; }
+    .nav-links { padding: 10px 14px 14px; border-radius: 18px; }
+    .nav-links a {
+      display: flex; align-items: center; min-height: 52px;
+      padding: 8px 6px; font-size: 16px;
+    }
+    .nav-links .nav-cta { justify-content: center; min-height: 54px; margin-top: 6px; padding: 12px !important; }
+
+    /* Hero */
+    .hero { padding-top: 24px; }
+    .hero-atas { gap: 20px; margin-bottom: 36px; }
+    .hero-pill {
+      font-size: 10.5px; letter-spacing: .07em; line-height: 1.5;
+      padding: 7px 12px; margin-bottom: 16px; max-width: 100%;
+    }
+    .hero h1 { font-size: clamp(36px, 11vw, 46px); line-height: 1.03; }
+    .hero-sub { font-size: 15.5px; line-height: 1.7; margin-bottom: 16px; }
+    .hero-fakta li { padding: 10px 2px; font-size: 14px; gap: 12px; }
+    /* Foto eksterior aslinya sangat lebar: bingkai 16/10 dari sisi kiri
+       supaya papan Kopay, bangunan, dan pintu merah tetap terlihat */
+    .hero-foto img {
+      height: auto; aspect-ratio: 16 / 10;
+      object-position: 0% center; border-radius: 20px;
+    }
+    .hero-foto .stiker {
+      width: 88px; height: 88px; font-size: 11.5px; line-height: 1.2;
+      padding: 10px; right: 10px; top: -20px;
+    }
+    .hero-foto figcaption {
+      top: auto; bottom: 12px; left: 12px;
+      font-size: 12px; padding: 8px 13px; max-width: calc(100% - 24px);
+    }
+
+    /* Bar reservasi: bertumpuk penuh, input 16px (iOS tidak nge-zoom) */
+    .reservasi { margin: 14px 0 0; padding: 12px; border-radius: 20px; }
+    .reservasi form { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .field { padding: 11px 14px 9px; min-width: 0; }
+    .field input, .field select {
+      font-size: 16px; min-height: 36px; min-width: 0; max-width: 100%;
+    }
+    .reservasi .go { min-height: 56px; padding: 15px; font-size: 16.5px; }
+    .reservasi .catatan { margin: 12px 4px 2px; font-size: 13px; }
+    .reservasi .salah { margin: 10px 4px 2px; }
+
+    .pita { margin-top: 40px; padding: 11px 0; }
+    .pita-in { font-size: 13.5px; gap: 26px; }
+
+    /* Jarak dan judul section */
+    .pembuka, .kamar, .faq { padding: 62px 0; }
+    .pengalaman, .lokasi { padding: 58px 0; }
+    .pembuka h2, .kamar h2, .lokasi h2, .faq h2, .pengalaman h2 {
+      font-size: clamp(30px, 8.8vw, 38px); line-height: 1.08;
+    }
+    .pembuka h2, .lokasi h2, .faq h2 { margin-bottom: 18px; }
+    .pembuka-grid, .kamar-grid, .lokasi-grid { gap: 34px; }
+    .pembuka p { font-size: 15.5px; line-height: 1.72; margin-bottom: 15px; }
+    .pengalaman .kepala, .kamar .kepala { gap: 12px; margin-bottom: 32px; }
+    .pengalaman .kepala p, .kamar .kepala p { font-size: 15px; margin: 0; }
+
+    /* Daftar janji: label di atas teks, bukan berdesakan menyamping */
+    .janji { margin-top: 24px; }
+    .janji li { flex-direction: column; gap: 3px; padding: 14px 2px; font-size: 15px; }
+    .janji b { min-width: 0; font-size: 16.5px; }
+
+    /* Kolase foto */
+    .kolase { padding-bottom: 46px; }
+    .kolase .utama { height: 360px; width: 84%; border-radius: 999px 999px 20px 20px; }
+    .kolase .kecil { height: 192px; width: 42%; border-width: 6px; border-radius: 16px; }
+    .kolase .stiker { width: 92px; height: 92px; font-size: 11.5px; padding: 10px; top: 10px; right: 0; }
+
+    /* Tab pengalaman */
+    .peng-grid { gap: 24px; }
+    .peng-menu { gap: 9px; }
+    .peng-menu button { padding: 15px 16px; gap: 13px; min-height: 74px; border-radius: 16px; }
+    .peng-menu button .no { width: 36px; height: 36px; font-size: 13.5px; }
+    .peng-menu button .judul { font-size: 20px; }
+    .peng-menu button .ket { font-size: 13px; }
+    .peng-menu button .panah { font-size: 18px; }
+    .peng-foto img { height: 272px; border-radius: 20px; }
+    .peng-foto figcaption { left: 12px; bottom: 12px; font-size: 12px; padding: 8px 13px; }
+    .peng-isi { margin-top: 20px; }
+    .peng-isi p { font-size: 15.5px; line-height: 1.72; margin-bottom: 15px; }
+    .chips { gap: 8px; }
+    .chips span { font-size: 12.5px; padding: 7px 12px; }
+
+    /* Kartu kamar: nomor + teks, tombol di bawah teks */
+    .tipe { gap: 10px; }
+    .tipe li {
+      display: grid; grid-template-columns: 38px minmax(0, 1fr);
+      column-gap: 14px; row-gap: 0; align-items: start;
+      padding: 18px; border-radius: 18px;
+    }
+    .tipe h3 { font-size: 18px; overflow-wrap: break-word; }
+    .tipe p { font-size: 14px; }
+    .tipe button {
+      grid-column: 2; justify-self: start; margin: 12px 0 0;
+      min-height: 48px; min-width: 128px; padding: 12px 22px; font-size: 14px;
+    }
+    .kamar-foto { gap: 12px; }
+    .kamar-foto .lebar img { height: 214px; border-radius: 18px; }
+    .kamar-foto .dua { gap: 12px; }
+    .kamar-foto .dua img { height: 182px; border-radius: 18px; }
+    .kamar-foto figcaption {
+      left: 9px; bottom: 9px; font-size: 11px; padding: 6px 10px;
+      max-width: calc(100% - 18px);
+    }
+    .fasilitas-kamar { padding: 20px; border-radius: 18px; }
+
+    /* Lokasi & kontak: label di atas isi, alamat/IG/telepon tidak overflow */
+    .lokasi .foto img { height: 322px; border-radius: 20px; }
+    .lokasi .foto .stiker {
+      left: 12px; bottom: 14px; max-width: 238px;
+      font-size: 15.5px; padding: 13px 16px;
+    }
+    .lokasi .pengantar { font-size: 15.5px; line-height: 1.72; margin-bottom: 24px; }
+    .info { margin-bottom: 26px; }
+    .info li { flex-direction: column; gap: 2px; padding: 13px 2px; font-size: 15px; }
+    .info b { min-width: 0; font-size: 15px; }
+    .info span, .info a { overflow-wrap: anywhere; }
+    .info a { display: inline-block; padding: 2px 0; }
+    .aksi-lokasi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .aksi-lokasi .tombol-besar, .aksi-lokasi .tombol-garis {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 54px; padding: 12px 10px; font-size: 15.5px;
+    }
+
+    /* Tanya jawab */
+    .faq-grid { gap: 28px; }
+    .faq .samping p { margin-bottom: 20px; font-size: 15px; }
+    .faq .samping .tombol-besar {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 56px; padding: 14px 16px; font-size: 16px;
+    }
+    .faq summary { padding: 20px 2px; gap: 12px; font-size: 17px; line-height: 1.35; min-height: 64px; }
+    .faq summary .plus { width: 36px; height: 36px; }
+    .faq details p { margin: 0 2px 22px; font-size: 15px; line-height: 1.72; }
+
+    /* Footer: alamat penuh, jelajahi + jam bersisian, kontak penuh */
+    footer { padding: 56px 0 30px; border-radius: 26px 26px 0 0; }
+    footer .raksasa { font-size: clamp(64px, 19vw, 86px); }
+    footer .slogan { font-size: 15px; line-height: 1.65; margin-bottom: 36px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-top: 32px; }
+    .foot-grid > div:nth-child(1) { grid-column: 1 / -1; order: 1; }
+    .foot-grid > div:nth-child(2) { order: 2; }
+    .foot-grid > div:nth-child(4) { order: 3; }
+    .foot-grid > div:nth-child(3) { grid-column: 1 / -1; order: 4; }
+    .foot-grid h4 { margin-bottom: 10px; }
+    .foot-grid a { padding: 7px 0; }
+    .copy { flex-direction: column; gap: 5px; margin-top: 36px; }
+
+    /* Dialog ringkasan: lembar bawah yang pas di layar */
+    .overlay { padding: 12px; place-items: end center; }
+    .sheet {
+      width: 100%; border-radius: 22px; max-height: 94svh;
+      padding: 20px 20px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .sheet .lencana { margin-bottom: 12px; }
+    .sheet h3 { font-size: 25px; }
+    .sheet .hint { margin-bottom: 16px; }
+    .sheet .close { width: 44px; height: 44px; }
+    .sheet .baris { flex-direction: column; gap: 1px; padding: 8px 2px; }
+    .sheet .baris span { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+    .sheet .baris b { text-align: left; font-size: 15.5px; line-height: 1.45; overflow-wrap: break-word; }
+    .sheet .aksi { flex-direction: column; gap: 9px; margin-top: 18px; }
+    .sheet .aksi .utama, .sheet .aksi .kedua {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 12px 16px;
+    }
+    .sheet .ubah { min-height: 46px; margin-top: 8px; padding: 8px 14px; }
+
+    /* Bar bawah: telepon dan reservasi selalu dalam jangkauan jempol */
+    .bar-hp {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      display: flex; gap: 10px;
+      background: rgba(250, 242, 227, .97);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-top: 1.5px solid #e0cfaf;
+      padding: 10px 12px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .bar-hp a {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 52px; border-radius: 999px;
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 15.5px;
+    }
+    .bar-hp .telepon { flex: 1.25; background: var(--merah); color: #fff; }
+    .bar-hp .pesan { flex: 1; background: #fff; color: var(--hijau); border: 2px solid var(--hijau); }
+  }
+
+  /* HP kecil (360px dan di bawahnya) */
+  @media (max-width: 380px) {
+    .hero-foto .stiker { width: 82px; height: 82px; font-size: 11px; }
+    .peng-menu button { padding: 14px; gap: 11px; }
+    .peng-menu button .panah { display: none; }
+    .kolase .utama { height: 330px; }
+    .kamar-foto .dua img { height: 168px; }
+    .aksi-lokasi .tombol-besar, .aksi-lokasi .tombol-garis { font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -787,6 +981,12 @@
     </div>
   </div>
 </footer>
+
+<!-- Bar telepon + reservasi, hanya tampil di HP -->
+<div class="bar-hp">
+  <a class="telepon" href="tel:+62811661757">Telepon Hotel</a>
+  <a class="pesan" href="#reservasi">Reservasi</a>
+</div>
 
 <!-- Dialog ringkasan reservasi -->
 <div class="overlay" id="overlay" hidden>
